@@ -124,3 +124,7 @@ This backfill preserves the original generation/run dates and all existing histo
 ## 2026-11-28 · 8105 低气体质量流体初态
 
 记录 F8105-FLUID-MGAS1E8-20261128，构建 175ce8fc-cca4-49cc-a5d4-37c057596e24（fluid-mgas1e8-v1）。以 8101 现行流体 IC002 为基准，气体质量降至 1.00×10⁸ M☉、气体粒子数降至 10,000。恒星目标质量为 4.5004608×10⁷ M☉，保留 450,000 个粒子及原密度、采样配方。重新求解自引力气盘平衡，在新总势中重建 30,000 条恒星轨道。完整初态包、带内能 HDF5 和五页图册已归盘。静态初态，无 JobID。[模型备注](model_changes/isolation/Fornax8105.txt)
+
+## 2026-11-29 · 8105 启动 3 Gyr 隔离演化
+
+记录 F8105-ISO3GYR-ALIGN16-20261129。隔离运行 iso3gyr-fluid-mgas1e8-v1，Job314364，IC001／P001。从本模型带气体内能的原生 HDF5 初态启动。采用 GIZMO-Fornax Isolation Align16、原生 WJL MFM 物理、astro_thin 单节点 node0245 的 24 MPI 和单线程。TimeMax=3.068136079007596（3 Gyr）。150 秒启动检查通过，已推进约 0.55 Myr 并写出首帧，检查时仍在运行。[模型备注](model_changes/isolation/Fornax8105.txt)
