@@ -120,3 +120,7 @@ This backfill preserves the original generation/run dates and all existing histo
 ## 2026-11-28 · Fornax8103 中心恒星旋转初态
 
 记录 `F8103-CENTRAL-ROTATION-20261128`，构建 `bbb6fccc-472a-4e6a-8c9a-8ba248d25bd3`。沿用 8102 的恒星密度目标和原 14,500 粒子的流体气盘。18,000 条恒星轨道中补入 4,200 条中心近圆顺行候选。R<0.2 kpc 的 Vφ/σ1D 由 0.57 提升至 1.70，有序动能占比约 49.2%。0.1–0.2 kpc 达 55.1%，最内侧 R<0.05 kpc 的恒星层变薄。完整静态初态及五页图册已归档，无 JobID。[配方](IniFile/IC_Fornax8103.ini) · [模型备注](model_changes/isolation/Fornax8103.txt)
+
+## 2026-11-28 · 8105 低气体质量流体初态
+
+记录 F8105-FLUID-MGAS1E8-20261128，构建 175ce8fc-cca4-49cc-a5d4-37c057596e24（fluid-mgas1e8-v1）。以 8101 现行流体 IC002 为基准，气体质量降至 1.00×10⁸ M☉、气体粒子数降至 10,000。恒星目标质量为 4.5004608×10⁷ M☉，保留 450,000 个粒子及原密度、采样配方。重新求解自引力气盘平衡，在新总势中重建 30,000 条恒星轨道。完整初态包、带内能 HDF5 和五页图册已归盘。静态初态，无 JobID。[模型备注](model_changes/isolation/Fornax8105.txt)
