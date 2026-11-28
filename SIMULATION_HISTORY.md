@@ -112,3 +112,7 @@ This backfill preserves the original generation/run dates and all existing histo
 ## 2026-11-28 · Fornax8102 中心致密的厚旋转气盘初态
 
 记录 `F8102-COMPACT-THICK-FLUID-V1-20261128`，构建 `a549807e-b679-48e3-8b64-1a11cf53a40a`。以现行 8101 流体初态的恒星配方和两组分质量为基准，采用中心致密的厚旋转气盘。气体自引力、热压与旋转联立求解，恒星轨道在新总势中重建。气体圆柱半质量半径 2.20 kpc，R=0.5/1/2 kpc 处垂直 RMS 高度 240/341/485 pc。完整初态及五页图册已归档，隔离演化待测，无 JobID。[模型备注](model_changes/isolation/Fornax8102.txt) · [配方](IniFile/IC_Fornax8102.ini)
+
+## 2026-11-28 · Fornax8102 启动 1 Gyr 隔离演化
+
+记录 `F8102-ISO1GYR-ALIGN16-20261128`。隔离运行 `iso1gyr-compact-thick-fluid-v1`，Job314360，IC001／P001。从 8102 的厚气盘热力学 HDF5 初态启动，沿用 8101 的 Align16 求解器及原生 WJL MFM 物理。`astro_thin` 单节点，24 MPI。目标 1 Gyr。150 秒启动检查通过，积分已推进约 4.15 Myr，核对时仍在运行。[模型备注](model_changes/isolation/Fornax8102.txt)

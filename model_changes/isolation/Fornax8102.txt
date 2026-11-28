@@ -7,3 +7,7 @@ Fornax8102 was built as a centrally concentrated, thicker, rotation-supported ga
 The gas is initialized in self-gravitating Euler equilibrium with a centrally peaked surface-density profile. The smooth radial core is 0.65 kpc and the outer exponential scale is 1.25 kpc. The cylindrical gas half-mass radius is 2.20 kpc. The local vertical RMS height is 0.240, 0.341 and 0.485 kpc at cylindrical radii 0.5, 1 and 2 kpc. At gas particle locations the ratio of the summed centrifugal and radial gravitational terms is 0.73. About 92% of the gas mass is cooler than 10,000 K under the neutral-gas temperature convention.
 
 The native HDF5 IC carries particle internal energies and the companion PARAM inherits the 8101 WJL physics. The continuum midplane density peak exceeds the inherited star formation density threshold. Isolation evolution and numerical stability remain to be measured. The local full IC package and five-page figures are delivered. This record concerns IC construction only and has no simulation job ID.
+
+2026-11-28 | F8102-ISO1GYR-ALIGN16-20261128
+
+The Fornax8102 isolation run iso1gyr-compact-thick-fluid-v1 started from its thermal HDF5 IC (IC001/P001), Slurm job 314360. It inherits the Fornax8101 Align16 solver and native WJL MFM physics, using one astro_thin node with 24 single-threaded MPI ranks. TimeMax=1.0227120263358653 corresponds to a 1 Gyr target. The 150-second startup monitor recorded integration at 4.15 Myr with the job still running. This records startup only.
