@@ -1,0 +1,7 @@
+# Fornax8103 — central stellar rotation initial conditions
+
+2026-11-28 | F8103-CENTRAL-ROTATION-20261128
+
+Fornax8103 uses the Fornax8102 stellar density target and its existing fluid gas equilibrium and thermal sample. The gas retains 14,500 particles with the same density, potential, velocities and internal-energy prescription. The 450,000 stellar particles are resampled from a new 18,000-orbit Schwarzschild fit with 4,200 central prograde near-circular seeds. The fitted annuli are 0–0.1 and 0.1–0.2 kpc. Ordered kinetic energy is defined as the square of the mass-weighted mean azimuthal velocity divided by the mass-weighted mean squared three-dimensional speed.
+
+At R<0.2 kpc the sampled V_phi/sigma_1D rises from 0.57 to 1.70, and the ordered kinetic fraction rises from 9.8% to 49.2%. The ordered fractions are 44.6% at R<0.1 kpc and 55.1% at 0.1–0.2 kpc. The stellar mass fraction within R<0.2 kpc is close to the parent at 9.86% versus 9.87%. The innermost R<0.05 kpc has fewer stars and a thinner vertical distribution, with the RMS height decreasing from 51 to 30 pc. The same analytic stellar density target produced a local density difference in the finite realization. The complete IC and five-page figures are archived. This is an unevolved IC, with no simulation job ID.

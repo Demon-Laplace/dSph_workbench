@@ -116,3 +116,7 @@ This backfill preserves the original generation/run dates and all existing histo
 ## 2026-11-28 · Fornax8102 启动 1 Gyr 隔离演化
 
 记录 `F8102-ISO1GYR-ALIGN16-20261128`。隔离运行 `iso1gyr-compact-thick-fluid-v1`，Job314360，IC001／P001。从 8102 的厚气盘热力学 HDF5 初态启动，沿用 8101 的 Align16 求解器及原生 WJL MFM 物理。`astro_thin` 单节点，24 MPI。目标 1 Gyr。150 秒启动检查通过，积分已推进约 4.15 Myr，核对时仍在运行。[模型备注](model_changes/isolation/Fornax8102.txt)
+
+## 2026-11-28 · Fornax8103 中心恒星旋转初态
+
+记录 `F8103-CENTRAL-ROTATION-20261128`，构建 `bbb6fccc-472a-4e6a-8c9a-8ba248d25bd3`。沿用 8102 的恒星密度目标和原 14,500 粒子的流体气盘。18,000 条恒星轨道中补入 4,200 条中心近圆顺行候选。R<0.2 kpc 的 Vφ/σ1D 由 0.57 提升至 1.70，有序动能占比约 49.2%。0.1–0.2 kpc 达 55.1%，最内侧 R<0.05 kpc 的恒星层变薄。完整静态初态及五页图册已归档，无 JobID。[配方](IniFile/IC_Fornax8103.ini) · [模型备注](model_changes/isolation/Fornax8103.txt)
