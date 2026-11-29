@@ -144,3 +144,7 @@ This backfill preserves the original generation/run dates and all existing histo
 ## 2026-11-29 · 8107 与 8108 恒星质量对照初态
 
 记录 F8107-F8108-MASS-SCALE-20261129。以 8106 v2（7f056917-61fe-45b5-a93f-2040ceb00f15）为基准构建两套静态初态。气体为 1.25×10⁸ M☉、12,500 粒子，两尺度同乘 0.9517305，保持厚径比与特征体密度。气体 scaleRadius=0.8565575 kpc，scaleHeight=−0.3045538 kpc。两组分在各自新总势中重拟合，自适应气体／恒星候选轨道数为 6,000／20,000。Fornax8107 (mstar4p5e7-mgas1p25e8-v1, 4e60dd20-e739-481d-abfe-70607a3aa5f4)，恒星 4.5×10⁷ M☉ 和 450,000 粒子，覆盖筛选保留 5929 条气体轨道。Fornax8108 (mstar6e7-mgas1p25e8-v1, a33010fb-95a3-4cb1-a45d-2038ac175396)，恒星 6.0×10⁷ M☉ 和 600,000 粒子，覆盖筛选保留 5926 条气体轨道。两套原生成分与标准五页图册已归档。[8107 模型备注](model_changes/isolation/Fornax8107.txt) · [8108 模型备注](model_changes/isolation/Fornax8108.txt)
+
+## 2026-11-29 · 8107 与 8108 按指定气体尺度重建
+
+记录 F8107-F8108-ROUNDED-SCALES-20261129。两模型按 0.86 kpc 径向尺度和 −0.3 kpc 的 scaleHeight 重建，气体仍为 1.25×10⁸ M☉、12,500 粒子。恒星分别为 4.5×10⁷、6.0×10⁷ M☉，粒子数 450,000、600,000。两组分在各自的新总势中重拟合，采用自适应轨道数及 8106 v2 网格覆盖阈值。现行构建为 Fornax8107 mstar4p5e7-mgas1p25e8-v2（df74235b-6c13-466a-a44e-c66050f1da5f，气体合格轨道 5945 条）、Fornax8108 mstar6e7-mgas1p25e8-v2（d5ce4944-db13-4961-a65a-ffc308fe115d，气体合格轨道 5943 条）。两套完整成分包及五页图册已归档。 [8107 模型备注](model_changes/isolation/Fornax8107.txt) · [8108 模型备注](model_changes/isolation/Fornax8108.txt)
