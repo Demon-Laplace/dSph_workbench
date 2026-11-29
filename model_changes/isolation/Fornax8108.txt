@@ -3,3 +3,7 @@
 Fornax8108 uses the Fornax8106 v2 orbit initial condition as its parent (7f056917-61fe-45b5-a93f-2040ceb00f15). The current build mstar6e7-mgas1p25e8-v2 (d5ce4944-db13-4961-a65a-ffc308fe115d) uses gas scaleRadius=0.86 kpc and scaleHeight=-0.3 kpc, with the exponential radial and sech-squared vertical profiles. The gas target is 1.25e8 solar masses and 12,500 particles. The stellar target is 6.0e7 solar masses and 600,000 particles. The stellar density shape and orbit sampling are retained.
 
 Both components were refitted in the new total potential with seed 42. The adaptive candidate libraries use 6,000 gas and 20,000 stellar orbits. The minimum gas grid coverage of 0.999999 retains 5943 orbits for fitting. The complete component files and standard five-page figure book replace the earlier build. This entry records a static IC.
+
+2026-11-29 | F8107-F8108-ISO4GYR-ALIGN16-20261129
+
+Fornax8108 starts a 4 Gyr isolation from the rounded-scale v2 orbit IC (d5ce4944-db13-4961-a65a-ffc308fe115d), using the Fornax8106 ASCII conversion, GIZMO-Fornax Isolation Align16, and WJL MFM physical settings. Run iso4gyr-mstar6e7-mgas1p25e8-v2, Slurm Job314376 (IC001/P002), uses astro_thin node0166 with 24 single-thread MPI ranks. The standard startup check passed after about 150 seconds at 1.46 Myr. On solver success, the job computes the same coherent stellar bar time series and phase intervals as Fornax8106. Job314375 exited before IC conversion because node0175 exposed 12 physical cores for 24 ranks. The same IC and physical settings were resubmitted in place.

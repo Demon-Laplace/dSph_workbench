@@ -148,3 +148,7 @@ This backfill preserves the original generation/run dates and all existing histo
 ## 2026-11-29 · 8107 与 8108 按指定气体尺度重建
 
 记录 F8107-F8108-ROUNDED-SCALES-20261129。两模型按 0.86 kpc 径向尺度和 −0.3 kpc 的 scaleHeight 重建，气体仍为 1.25×10⁸ M☉、12,500 粒子。恒星分别为 4.5×10⁷、6.0×10⁷ M☉，粒子数 450,000、600,000。两组分在各自的新总势中重拟合，采用自适应轨道数及 8106 v2 网格覆盖阈值。现行构建为 Fornax8107 mstar4p5e7-mgas1p25e8-v2（df74235b-6c13-466a-a44e-c66050f1da5f，气体合格轨道 5945 条）、Fornax8108 mstar6e7-mgas1p25e8-v2（d5ce4944-db13-4961-a65a-ffc308fe115d，气体合格轨道 5943 条）。两套完整成分包及五页图册已归档。 [8107 模型备注](model_changes/isolation/Fornax8107.txt) · [8108 模型备注](model_changes/isolation/Fornax8108.txt)
+
+## 2026-11-29 · 8107 与 8108 启动 4 Gyr 隔离演化
+
+记录 F8107-F8108-ISO4GYR-ALIGN16-20261129。两套 v2 轨道初态经既有转换流程分别用 GIZMO-Fornax Isolation Align16 启动 4 Gyr 隔离演化，沿用 8106 的 WJL MFM 物理与 24 MPI 单节点设置。通过标准启动检查的作业为 Fornax8107（Job314374，IC001／P001，node0246，启动约 3.17 Myr）、Fornax8108（Job314376，IC001／P002，node0166，启动约 1.46 Myr）。8108 的首投 Job314375 在初态转换前因绑核失败退出，原目录重投。两作业均在积分结束后自动测量与 8106 同口径的恒星棒时序。 [8107 模型备注](model_changes/isolation/Fornax8107.txt) · [8108 模型备注](model_changes/isolation/Fornax8108.txt)
