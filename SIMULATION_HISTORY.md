@@ -136,3 +136,7 @@ This backfill preserves the original generation/run dates and all existing histo
 ## 2026-11-29 · 8106 气体轨道拟合覆盖订正
 
 记录 F8106-GAS-GRID-COVERAGE-20261129。原版 296baa57-2f71-4568-a11c-85e182f5c7df 的一条气体轨道只有约 0.075% 的积分时间在密度网格内，但仍得到约 7,252 M☉ 的权重，抽出了一个处于约 625 kpc 的粒子。现行 thinner-gas-h032-v2 构建 7f056917-61fe-45b5-a93f-2040ceb00f15 在冻结库里保留满足网格覆盖条件的 5,938／6,000 条候选轨道，重拟合并重抽 14,500 个气体粒子，保留原势和原恒星粒子，重出五页图册。修正版最外侧气体粒子约 12.14 kpc。增加到 10,000 条候选轨道的同条件对照中，气体速率中位数差约 0.07 km/s。静态初态，无 JobID。[模型备注](model_changes/isolation/Fornax8106.txt)
+
+## 2026-11-29 · 8106 启动 3 Gyr 隔离演化
+
+记录 F8106-ISO3GYR-ALIGN16-20261129。使用修正轨道覆盖的 thinner-gas-h032-v2 初态，隔离运行 iso3gyr-thinner-gas-h032-v2，Job314371，IC001／P002。GIZMO-Fornax Isolation Align16 沿用 8004 的 WJL MFM 物理，astro_thin 单节点 node0246 的 24 MPI 和单线程。通过约 150 秒的启动检查，推进约 2.93 Myr。求解器正常结束后，同一作业按 8002／8004 的相干 A₂ 判据输出恒星棒时序与持续阶段。初态图册第 5 页分别按气体和恒星的主要半径分布限制横轴，并注明框外粒子数。 [模型备注](model_changes/isolation/Fornax8106.txt)
