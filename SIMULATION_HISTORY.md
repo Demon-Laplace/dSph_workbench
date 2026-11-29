@@ -128,3 +128,7 @@ This backfill preserves the original generation/run dates and all existing histo
 ## 2026-11-29 · 8105 启动 3 Gyr 隔离演化
 
 记录 F8105-ISO3GYR-ALIGN16-20261129。隔离运行 iso3gyr-fluid-mgas1e8-v1，Job314364，IC001／P001。从本模型带气体内能的原生 HDF5 初态启动。采用 GIZMO-Fornax Isolation Align16、原生 WJL MFM 物理、astro_thin 单节点 node0245 的 24 MPI 和单线程。TimeMax=3.068136079007596（3 Gyr）。150 秒启动检查通过，已推进约 0.55 Myr 并写出首帧，检查时仍在运行。[模型备注](model_changes/isolation/Fornax8105.txt)
+
+## 2026-11-29 · 8106 中等厚度气盘初态
+
+记录 F8106-GAS-H032-20261129，构建 296baa57-2f71-4568-a11c-85e182f5c7df（thinner-gas-h032-v1）。以 8004 初态为基准，气体保留原质量、指数径向面密度和径向尺度，以相同 sech² 剖面将 scaleHeight 从 −0.45 调至 −0.32 kpc。恒星保留原质量、几何和轨道采样参数。两成分在新总势中重建轨道和速度，自适应轨道库解析为气体 6,000 条、恒星 20,000 条。完整 414,500 粒子的初态包及五页图册已归盘。静态初态，无 JobID。[模型备注](model_changes/isolation/Fornax8106.txt)

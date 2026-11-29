@@ -1,0 +1,7 @@
+# Fornax8106 — moderately thinner gas disc initial conditions
+
+2026-11-29 | F8106-GAS-H032-20261129
+
+Fornax8106 uses the Fornax8004 density targets from build e913d247-0679-4446-881b-db6ad2a9ce3d. The gas mass remains 1.45e8 solar masses with 14,500 particles, and the exponential surface density retains the 0.90 kpc radial scale. The gas scaleHeight is changed from -0.45 to -0.32 kpc within the same sech-squared profile. The stellar target remains 4.0e7 solar masses and 400,000 particles, with the original Sersic density and phase-space sampling settings. Both velocity distributions are refitted to orbit libraries in the new total potential.
+
+The adaptive orbit-count setting resolves to 6,000 gas orbits and 20,000 stellar orbits. Build 296baa57-2f71-4568-a11c-85e182f5c7df (thinner-gas-h032-v1) includes both sets of component files, the combined IC, and the standard five-page figures. This is an unevolved orbit-based initial condition with no isolation job ID.

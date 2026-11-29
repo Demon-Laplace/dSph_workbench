@@ -92,6 +92,11 @@ def main():
     two_beta = any(config.get(section, 'beta', fallback='').strip().lower() == 'two_zone'
                    for section in config.sections() if section.lower().startswith('component_'))
     solver = Path(__file__).with_name('schwarzschild_two_beta.py' if two_beta else 'schwarzschild.py')
+    from schwarzschild import resolve_orbit_count
+    orbit_counts = {
+        section.lower(): resolve_orbit_count(section, config[section])
+        for section in config.sections() if section.lower().startswith('component_')
+    }
     output.mkdir(parents=True)
     params = output / 'parameters.ini'
     shutil.copy2(source, params)
@@ -103,6 +108,7 @@ def main():
                 'ini_sha256': None, 'solver_sha256': None,
                 'version_tracking': 'declared_build_id_v1',
                 'data_verification_performed': False,
+                'numerical_options': {'orbit_counts': orbit_counts},
                 'sampling_recipe': {
                     section: {key: config.get(section, key, fallback=None)
                               for key in ('icbeta', 'ickappa', 'beta', 'numorbits', 'nbody')}

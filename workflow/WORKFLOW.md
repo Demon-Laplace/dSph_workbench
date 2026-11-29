@@ -334,6 +334,11 @@ python3 model_tool.py build "7002-7003" --processes 2 --threads 2 --seed 42
 新 `build-ic` 使用指定参数的原样快照，不自动修正科学参数。`--ini` 路径相对于工作区；
 `--model` 从 IC 工作区的 `IniFile/` 读取。草稿没有自动成为正式参数文件。
 
+气体和恒星 Schwarzschild 成分可写 `numOrbits=auto`，也可省略该字段。自动轨道数读取同一成分的
+`nbody`。气体 10,000–20,000 粒子用 6,000 条轨道，恒星 400,000–800,000 粒子用 20,000 条。
+区间外按粒子数与最近区间边界之比的平方根调整，并向上取整到 1,000 条。显式正整数可用于复现
+已有配方或指定特殊轨道库。构建记录在 `numerical_options.orbit_counts` 保存实际解析的数量。
+
 IC 线程策略（2026-11-26）：`build-ic`、`isolation` 的新 IC 构建、
 `model_tool.py build` 和 `makeini.py` 默认不注入线程数，继承当前 AGAMA/OpenMP
 与 BLAS 环境；已有 `OMP_NUM_THREADS` 等环境设置仍有效。只有显式指定

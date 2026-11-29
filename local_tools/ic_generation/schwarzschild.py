@@ -14,6 +14,30 @@ import agama, numpy, os, sys, re
 
 agama.setUnits(length=1, velocity=1, mass=1e10)
 from configparser import RawConfigParser  # python 3
+from math import ceil, sqrt
+
+
+def resolve_orbit_count(component, options):
+    """Choose the orbit library size from nbody unless a count was specified."""
+    setting = options.get('numorbits', 'auto').strip().lower()
+    if setting != 'auto':
+        count = int(setting)
+        if count < 1:
+            raise ValueError(f'{component}: numOrbits must be positive')
+        return count
+
+    particles = int(options.get('nbody', 0))
+    if particles < 1:
+        raise ValueError(f'{component}: automatic numOrbits requires a positive nbody')
+    kind = component.lower()
+    if 'gas' in kind:
+        lower, upper, orbits = 10_000, 20_000, 6_000
+    elif 'star' in kind or 'stellar' in kind:
+        lower, upper, orbits = 400_000, 800_000, 20_000
+    else:
+        raise ValueError(f'{component}: specify numOrbits for this component type')
+    nearest = min(max(particles, lower), upper)
+    return 1_000 * ceil(orbits * sqrt(particles / nearest) / 1_000)
 
 
 def orbit_sampling_options(value, potential):
@@ -132,11 +156,10 @@ def createModel(iniFileName):
                 "degree": int(value['kinemdegree']) }
             print("Creating kinematic target for "+name)
             targets.append(agama.Target(**targetKinemParams))
-        if 'numorbits' in value:
-            icoptions = orbit_sampling_options(value, model.potential)
-            print("Creating initial conditions for %i orbits in %s" % (icoptions['n'], name))
-            ic,weightprior = density.sample(**icoptions)
-        else: raise ValueError("No orbits defined in "+name)
+        value['numorbits'] = str(resolve_orbit_count(name, value))
+        icoptions = orbit_sampling_options(value, model.potential)
+        print("Creating initial conditions for %i orbits in %s" % (icoptions['n'], name))
+        ic, weightprior = density.sample(**icoptions)
         if 'inttime' in value:
             inttime = float(value['inttime']) * model.potential.Tcirc(ic)
         else: raise ValueError("No integration time defined in "+name)
