@@ -5,3 +5,9 @@
 Fornax8106 uses the Fornax8004 density targets from build e913d247-0679-4446-881b-db6ad2a9ce3d. The gas mass remains 1.45e8 solar masses with 14,500 particles, and the exponential surface density retains the 0.90 kpc radial scale. The gas scaleHeight is changed from -0.45 to -0.32 kpc within the same sech-squared profile. The stellar target remains 4.0e7 solar masses and 400,000 particles, with the original Sersic density and phase-space sampling settings. Both velocity distributions are refitted to orbit libraries in the new total potential.
 
 The adaptive orbit-count setting resolves to 6,000 gas orbits and 20,000 stellar orbits. Build 296baa57-2f71-4568-a11c-85e182f5c7df (thinner-gas-h032-v1) includes both sets of component files, the combined IC, and the standard five-page figures. This is an unevolved orbit-based initial condition with no isolation job ID.
+
+2026-11-29 | F8106-GAS-GRID-COVERAGE-20261129
+
+The first IC showed a gas particle at r=624.91 kpc and 0.756 km/s. Its parent orbit (zero-based index 3132) contributed only 0.0752% of its integrated time to the cylindrical density target, but the orbit fit still assigned it 7252 solar masses. This exposed a gap in the fit for orbits that spend almost all their time outside the target grid.
+
+The current thinner-gas-h032-v2 build (7f056917-61fe-45b5-a93f-2040ceb00f15) refits the unchanged 6000 gas candidate orbits after requiring target occupancy of at least 0.999999. It retains 5938 eligible gas orbits, draws 14500 gas particles, and preserves the original stellar particles and potentials. The outermost gas particle is at r=12.14 kpc. The v1 build and figure are retained as historical outputs. An independent local comparison added 4000 candidate gas orbits under the same criterion. For 6000 versus 10000 candidates, gas speed median/P95 were 14.99/26.04 and 14.92/26.08 km/s. This comparison describes the initial particle distributions. No isolation job was run.
