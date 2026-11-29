@@ -166,6 +166,14 @@ def createModel(iniFileName):
         comp = type('Component', (),
             {"density": density, "ic": ic, "weightprior": weightprior,
              "inttime": inttime, "targets": targets, "Omega": Omega} )
+        if 'minimumdensitygridfraction' in value:
+            fraction = float(value['minimumdensitygridfraction'])
+            if not 0 < fraction <= 1:
+                raise ValueError(f'{name}: minimumDensityGridFraction must be in (0, 1]')
+            if (value['type'].lower() != 'densitycylindricallinear'
+                    or int(value.get('mmax', 0)) != 0):
+                raise ValueError(f'{name}: minimumDensityGridFraction requires an axisymmetric linear cylindrical density target')
+            comp.minimum_density_grid_fraction = fraction
         if 'beta'     in value:  comp.beta     = float(value['beta'])
         if 'nbody'    in value:  comp.nbody    = int(value['nbody'])
         model.components[name] = comp
@@ -185,6 +193,22 @@ def runComponent(comp, pot):
             Omega=comp.Omega, targets=comp.targets)
     if isinstance(result, numpy.ndarray):  # in case that only one output was requested (e.g. trajectory),
         result = (result,)                 # the orbit() function returns it rather than a tuple of one element
+    if hasattr(comp, 'minimum_density_grid_fraction'):
+        # The axisymmetric linear density basis sums to one inside the grid.
+        # Integrated rows sum to the fraction of the orbit spent in the grid.
+        coverage = result[0].sum(axis=1, dtype=numpy.float64)
+        eligible = coverage >= comp.minimum_density_grid_fraction
+        count = numpy.count_nonzero(eligible)
+        print(f'Density grid coverage: {count}/{len(eligible)} eligible orbits '
+              f'(threshold {comp.minimum_density_grid_fraction:g})', flush=True)
+        if not count:
+            raise ValueError('No eligible orbits in the density fitting grid')
+        comp.ic = comp.ic[eligible]
+        comp.inttime = comp.inttime[eligible]
+        comp.weightprior = comp.weightprior[eligible]
+        result = tuple(data[eligible] for data in result)
+        if hasattr(comp, 'nbody'):
+            traj = result[-1]
     # targets[0] is density, targets[1], if provided, is kinematics
     matrix = list()
     rhs    = list()

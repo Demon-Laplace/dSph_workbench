@@ -140,3 +140,7 @@ This backfill preserves the original generation/run dates and all existing histo
 ## 2026-11-29 · 8106 启动 3 Gyr 隔离演化
 
 记录 F8106-ISO3GYR-ALIGN16-20261129。使用修正轨道覆盖的 thinner-gas-h032-v2 初态，隔离运行 iso3gyr-thinner-gas-h032-v2，Job314371，IC001／P002。GIZMO-Fornax Isolation Align16 沿用 8004 的 WJL MFM 物理，astro_thin 单节点 node0246 的 24 MPI 和单线程。通过约 150 秒的启动检查，推进约 2.93 Myr。求解器正常结束后，同一作业按 8002／8004 的相干 A₂ 判据输出恒星棒时序与持续阶段。初态图册第 5 页分别按气体和恒星的主要半径分布限制横轴，并注明框外粒子数。 [模型备注](model_changes/isolation/Fornax8106.txt)
+
+## 2026-11-29 · 8107 与 8108 恒星质量对照初态
+
+记录 F8107-F8108-MASS-SCALE-20261129。以 8106 v2（7f056917-61fe-45b5-a93f-2040ceb00f15）为基准构建两套静态初态。气体为 1.25×10⁸ M☉、12,500 粒子，两尺度同乘 0.9517305，保持厚径比与特征体密度。气体 scaleRadius=0.8565575 kpc，scaleHeight=−0.3045538 kpc。两组分在各自新总势中重拟合，自适应气体／恒星候选轨道数为 6,000／20,000。Fornax8107 (mstar4p5e7-mgas1p25e8-v1, 4e60dd20-e739-481d-abfe-70607a3aa5f4)，恒星 4.5×10⁷ M☉ 和 450,000 粒子，覆盖筛选保留 5929 条气体轨道。Fornax8108 (mstar6e7-mgas1p25e8-v1, a33010fb-95a3-4cb1-a45d-2038ac175396)，恒星 6.0×10⁷ M☉ 和 600,000 粒子，覆盖筛选保留 5926 条气体轨道。两套原生成分与标准五页图册已归档。[8107 模型备注](model_changes/isolation/Fornax8107.txt) · [8108 模型备注](model_changes/isolation/Fornax8108.txt)

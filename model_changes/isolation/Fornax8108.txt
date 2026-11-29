@@ -1,0 +1,5 @@
+2026-11-29 | F8107-F8108-MASS-SCALE-20261129
+
+Fornax8108 is derived from the Fornax8106 v2 orbit IC (thinner-gas-h032-v2, build 7f056917-61fe-45b5-a93f-2040ceb00f15). The gas mass is 1.25e8 solar masses with 12,500 particles. Both gas lengths are multiplied by the cube root of 1.25/1.45 to preserve the aspect ratio and characteristic volume density. The resulting scaleRadius is 0.8565574821 kpc and scaleHeight is -0.3045537714 kpc. The stellar target mass is 6.0e7 solar masses with 600,000 particles. The parent stellar shape and sampling parameters are retained.
+
+Both sets of orbit velocities are refitted in the new total potential with seed 42. The adaptive libraries use 6,000 gas candidates and 20,000 stellar candidates. The Fornax8106 v2 minimum gas grid occupancy of 0.999999 retains 5926 gas orbits for the fit. Build a33010fb-95a3-4cb1-a45d-2038ac175396 (mstar6e7-mgas1p25e8-v1) includes the complete component and particle files plus the standard five-page IC figure book. This entry records an initial condition with no isolation job ID.
